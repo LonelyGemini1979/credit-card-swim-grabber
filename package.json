@@ -1,7 +1,7 @@
 {
   "name": "slot-booking-bot",
   "version": "1.0.0",
-  "description": "会员制场馆/酒店时段预约自动化工具（Playwright）",
+  "description": "信用卡游泳权益抢兑自动化工具（Playwright）",
   "main": "index.js",
   "scripts": {
     "login": "node src/login-bootstrap.js",
