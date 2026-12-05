@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>创建订单 - mock</title>
+</head>
+<body>
+<div class="order-page">
+  <h2>创建订单 上海HotelA酒店</h2>
+  <p>日期：2026-09-02 7:00 服务：按次不限时运动 地址：海阳西路551号</p>
+  <p>享权卡 479925 ** **** 9762 本单将消耗 1 次权益</p>
+  <div class="contact">
+    <label>联系人姓名</label>
+    <input id="username" type="text" placeholder="请输入联系人姓名" />
+    <label>联系人手机</label>
+    <input id="mobile" type="tel" placeholder="请输入联系人手机号" />
+  </div>
+  <div class="anzh_bot"><div class="anzh_bot_in">提交订单</div></div>
+  <a href="javascript:void(0)" class="x_tjdd_btns" onclick="mockSubmit()">提交订单</a>
+  <p id="result"></p>
+</div>
+<script>
+  // mock 提交：把点击时刻写到页面上，供测试断言"是否真的点了/几点点的"
+  window.__fastpathSubmittedAt = null;
+  function mockSubmit() {
+    window.__fastpathSubmittedAt = Date.now();
+    document.getElementById('result').innerText = '提交于 ' + new Date(window.__fastpathSubmittedAt).toISOString();
+    // 模拟跳转订单详情页（带 oid）
+    setTimeout(function () {
+      // file:// 协议下必须用相对文件名，绝对路径会解析到文件系统根导致 404
+      window.location.href = 'mock-order-detail.html?oid=987654321';
+    }, 300);
+  }
+</script>
+</body>
+</html>

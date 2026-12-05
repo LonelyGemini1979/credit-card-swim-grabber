@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>订单列表 - mock</title></head>
+<body>
+<!-- 头部 + 状态 tab（真实页面也有这些 li，须被 extractOrderCardsFromList 正确排除） -->
+<div class="xzbg_wtap">
+  <ul class="xzlist_boxt">
+    <li class="mrxc_vcr"><a href="?status=all">全部订单</a></li>
+    <li><a href="?status=0">待付款</a></li>
+    <li><a href="?status=3">待使用</a></li>
+  </ul>
+</div>
+
+<div class="order">
+  <div class="orderList" id="orderList">
+    <ul>
+      <!-- 1. 刚刚提交成功的世博订单（待使用）→ 应被识别为 verified -->
+      <li>
+        <h1>
+          <p class="zkh_wpo"><span class="dfk_clor">待使用</span></p>
+          <order class="zm_orderNum">订单号：w0zk26102612345678</order>
+        </h1>
+        <a href="https://wellness.venue.com/user/orders/detail?oid=w0zk26102612345678&amp;status=all&amp;cid=121">
+          <div class="venueName"><span>酒店</span><i class="ydc_namet">HotelB酒店</i></div>
+          <p>预订日期：2026-10-26</p>
+          <p>数量：1</p>
+          <p>预订总额：¥0</p>
+        </a>
+        <div class="orderbottom">
+          <span>支付金额：<i class="jq_ckl">0</i></span>
+          <a href="https://wellness.venue.com/user/orders/detail?oid=w0zk26102612345678&amp;status=all&amp;cid=121" class="btn1">订单详情</a>
+          <a href="javascript:void(0)" class="goitem" data="10205271000199">再次预订</a>
+        </div>
+      </li>
+      <!-- 2. 已退订的世博订单（同日，但已取消）→ 不应被识别为 verified -->
+      <li>
+        <h1>
+          <p class="zkh_wpo"><span class="dfk_clor">已退订</span></p>
+          <order class="zm_orderNum">订单号：w0zk26102490445374</order>
+        </h1>
+        <a href="https://wellness.venue.com/user/orders/detail?oid=w0zk26102490445374&amp;status=all&amp;cid=121">
+          <div class="venueName"><span>酒店</span><i class="ydc_namet">HotelB酒店</i></div>
+          <p>预订日期：2026-10-26</p>
+          <p>数量：1</p>
+          <p>预订总额：¥0</p>
+        </a>
+        <div class="orderbottom">
+          <span>支付金额：<i class="jq_ckl">0</i></span>
+          <a href="https://wellness.venue.com/user/orders/detail?oid=w0zk26102490445374&amp;status=all&amp;cid=121" class="btn1">订单详情</a>
+          <a href="javascript:void(0)" class="goitem" data="10205271000199">重新预订</a>
+        </div>
+      </li>
+      <!-- 3. 已完成的HotelA订单（不同酒店+历史日期）→ 不应匹配 -->
+      <li>
+        <h1>
+          <p class="zkh_wpo"><span class="dfk_clor">已完成</span></p>
+          <order class="zm_orderNum">订单号：w0zk26100571900305</order>
+        </h1>
+        <a href="https://wellness.venue.com/user/orders/detail?oid=w0zk26100571900305&amp;status=all&amp;cid=121">
+          <div class="venueName"><span>酒店</span><i class="ydc_namet">上海HotelA酒店</i></div>
+          <p>预订日期：2026-10-09</p>
+          <p>数量：1</p>
+          <p>预订总额：¥0</p>
+        </a>
+        <div class="orderbottom">
+          <span>支付金额：<i class="jq_ckl">0</i></span>
+          <a href="https://wellness.venue.com/user/orders/detail?oid=w0zk26100571900305&amp;status=all&amp;cid=121" class="btn1">订单详情</a>
+          <a href="javascript:void(0)" class="goitem" data="10205271000090">再次预订</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

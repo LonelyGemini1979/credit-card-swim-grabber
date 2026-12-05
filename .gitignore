@@ -1,0 +1,8 @@
+node_modules/
+profiles/
+logs/
+screenshots/
+debug/
+state/*.json
+.env
+.DS_Store

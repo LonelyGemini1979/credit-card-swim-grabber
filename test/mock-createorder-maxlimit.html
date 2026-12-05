@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>创建订单 - mock 名额已满(放号前正常态)</title>
+</head>
+<body>
+<div class="order-page">
+  <h2>创建订单 上海HotelA酒店</h2>
+  <p>温馨提示 名额已满，请更换日期</p>
+  <div class="contact">
+    <label>联系人姓名</label>
+    <input id="username" type="text" placeholder="请输入联系人姓名" />
+    <label>联系人手机</label>
+    <input id="mobile" type="tel" placeholder="请输入联系人手机号" />
+  </div>
+  <a href="javascript:void(0)" class="x_tjdd_btns" onclick="mockSubmit()">提交订单</a>
+  <p id="result"></p>
+</div>
+<script>
+  // 仅用于非 dry-run 的提交路径验证；dry-run 不会触发
+  window.__fastpathSubmittedAt = null;
+  function mockSubmit() {
+    window.__fastpathSubmittedAt = Date.now();
+    document.getElementById('result').innerText = '提交于 ' + new Date(window.__fastpathSubmittedAt).toISOString();
+    setTimeout(function () {
+      window.location.href = 'mock-order-detail.html?oid=987654321';
+    }, 300);
+  }
+</script>
+</body>
+</html>
