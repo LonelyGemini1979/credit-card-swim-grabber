@@ -144,7 +144,7 @@ async function detectAuthState(page) {
     normalized.includes('获取验证码') ||
     normalized.includes('后可重新发送') ||
     normalized.includes('V享臻选平台用户服务协议') ||
-    normalized.includes('来自「新赛点」的授权请求')
+    normalized.includes('来自「服务方」的授权请求')
   );
   const isPartnerAuthorizationPage = isPartnerAuthHost && (normalized.includes('授权确认') || normalized.includes('同意授权'));
   const isLoginPage =

@@ -196,7 +196,7 @@ module.exports = {
   SMS_CODE_FILE: path.join(ROOT, 'state', 'sms-code-input.txt'),
   // 短信优先级过滤关键字（非强依赖）。脚本会先尝试匹配此关键字的短信，
   // 若未命中则 fallback 到同手机号+时间窗口内任意含 6 位码的短信。
-  // 旧签名「北京新赛点体育」已过期；新签名「维萨信息系统上海有限公司」也可能变。
+  // 旧签名已过期；新签名也可能变，变更时同步更新 SMS_FILTER_TEXT。
   // 因此只作为优先级提示，不做硬过滤。
-  SMS_FILTER_TEXT: '%北京新赛点体育%',
+  SMS_FILTER_TEXT: '%BOOKING_SMS_SENDER%',
 };
